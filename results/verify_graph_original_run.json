@@ -1,0 +1,92 @@
+{
+ "X->A1": {
+  "stable": true,
+  "tail": true,
+  "edges": true,
+  "pieces_in_slab": 9
+ },
+ "X->B1": {
+  "stable": true,
+  "tail": true,
+  "edges": true,
+  "pieces_in_slab": 9
+ },
+ "A1->A2": {
+  "stable": true,
+  "tail": true,
+  "edges": true,
+  "pieces_in_slab": 18
+ },
+ "A2->A3": {
+  "stable": true,
+  "tail": true,
+  "edges": true,
+  "pieces_in_slab": 16
+ },
+ "A3->A4": {
+  "stable": true,
+  "tail": true,
+  "edges": true,
+  "pieces_in_slab": 16
+ },
+ "A4->A5": {
+  "stable": true,
+  "tail": true,
+  "edges": true,
+  "pieces_in_slab": 16
+ },
+ "A5->A6": {
+  "stable": true,
+  "tail": true,
+  "edges": true,
+  "pieces_in_slab": 16
+ },
+ "A6->X": {
+  "stable": true,
+  "tail": true,
+  "edges": true,
+  "pieces_in_slab": 16
+ },
+ "B1->B2": {
+  "stable": true,
+  "tail": true,
+  "edges": true,
+  "pieces_in_slab": 16
+ },
+ "B2->B3": {
+  "stable": true,
+  "tail": true,
+  "edges": true,
+  "pieces_in_slab": 16
+ },
+ "B3->B4": {
+  "stable": true,
+  "tail": true,
+  "edges": true,
+  "pieces_in_slab": 16
+ },
+ "B4->B5": {
+  "stable": true,
+  "tail": true,
+  "edges": true,
+  "pieces_in_slab": 16
+ },
+ "B5->B6": {
+  "stable": true,
+  "tail": true,
+  "edges": true,
+  "pieces_in_slab": 16
+ },
+ "B6->B7": {
+  "stable": true,
+  "tail": true,
+  "edges": true,
+  "pieces_in_slab": 16
+ },
+ "B7->X": {
+  "stable": true,
+  "tail": true,
+  "edges": true,
+  "pieces_in_slab": 16
+ }
+}

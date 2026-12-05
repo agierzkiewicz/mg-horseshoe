@@ -1,0 +1,30 @@
+B1 in coordinates of A1:
+  z0 = [-6.50123e-05, -6.50105e-05] (eps = 7.17265e-13)
+  z1 = [-7.77964e-05, -5.77977e-05] (w = 1e-05), z1 of the centre = [-6.7797e-05, -6.7797e-05]
+  max_j>=2 |z_j|/r_j = 1.3421 (j = 391), for the centre: 0.245439
+  separating coordinates j >= 1: 1, best j = 1, gap/radius = 4.77977
+B2 in coordinates of A2:
+  z0 = [-0.000279377, -0.000279366] (eps = 3.22702e-13)
+  z1 = [-0.00035744, -0.00032889] (w = 1.46685e-05), z1 of the centre = [-0.000343165, -0.000343165]
+  max_j>=2 |z_j|/r_j = 1.25303 (j = 396), for the centre: 0.299721
+  separating coordinates j >= 1: 1, best j = 1, gap/radius = 21.4215
+B3 in coordinates of A3:
+  z0 = [0.00026333, 0.000263339] (eps = 3.58113e-13)
+  z1 = [-0.0012522, -0.00122315] (w = 1.53276e-05), z1 of the centre = [-0.00123767, -0.00123767]
+  max_j>=2 |z_j|/r_j = 3.20837 (j = 635), for the centre: 2.19115
+  separating coordinates j >= 1: 1, best j = 1, gap/radius = 78.8004
+B5 in coordinates of A4:
+  z0 = [0.000530547, 0.000532009] (eps = 3.29204e-13)
+  z1 = [-1.90488e-05, 1.88622e-05] (w = 1.74776e-05), z1 of the centre = [-9.32908e-08, -9.32904e-08]
+  max_j>=2 |z_j|/r_j = 3122.92 (j = 554), for the centre: 3122.23
+  separating coordinates j >= 1: 637, best j = 554, gap/radius = 3120.26
+B6 in coordinates of A5:
+  z0 = [-1.64621e-05, -1.60553e-05] (eps = 3.50889e-13)
+  z1 = [-2.19647e-05, 2.19557e-05] (w = 2.08004e-05), z1 of the centre = [-4.47347e-09, -4.47345e-09]
+  max_j>=2 |z_j|/r_j = 153.654 (j = 638), for the centre: 152.67
+  separating coordinates j >= 1: 610, best j = 638, gap/radius = 150.685
+B7 in coordinates of A6:
+  z0 = [3.99495e-07, 5.15921e-07] (eps = 3.6094e-13)
+  z1 = [-2.51321e-05, 2.50966e-05] (w = 2.44414e-05), z1 of the centre = [-1.77433e-08, -1.77433e-08]
+  max_j>=2 |z_j|/r_j = 5.62068 (j = 638), for the centre: 4.61924
+  separating coordinates j >= 1: 151, best j = 638, gap/radius = 2.6178

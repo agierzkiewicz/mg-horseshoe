@@ -1,0 +1,5 @@
+bin/
+run/
+check/
+*.o
+__pycache__/

@@ -1,0 +1,16 @@
+X -> A1: max |tail of image| / Xi_target = 0.9107
+X -> B1: max |tail of image| / Xi_target = 0.9102
+A1 -> A2: max |tail of image| / Xi_target = 0.9094
+A2 -> A3: max |tail of image| / Xi_target = 0.9093
+A3 -> A4: max |tail of image| / Xi_target = 0.9092
+A4 -> A5: max |tail of image| / Xi_target = 0.9092
+A5 -> A6: max |tail of image| / Xi_target = 0.9093
+A6 -> X: max |tail of image| / Xi_target = 0.9093
+B1 -> B2: max |tail of image| / Xi_target = 0.9094
+B2 -> B3: max |tail of image| / Xi_target = 0.9093
+B3 -> B4: max |tail of image| / Xi_target = 0.9092
+B4 -> B5: max |tail of image| / Xi_target = 0.9092
+B5 -> B6: max |tail of image| / Xi_target = 0.9092
+B6 -> B7: max |tail of image| / Xi_target = 0.9093
+B7 -> X: max |tail of image| / Xi_target = 0.9093
+(CC1) for whole sets: OK, worst ratio 0.9107

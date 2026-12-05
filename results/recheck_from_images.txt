@@ -1,0 +1,31 @@
+loop A: margin per step c = 3.451
+loop B: margin per step c = 3.545
+w = {'X': '2.60e-05', 'A1': '1.00e-05', 'A2': '1.47e-05', 'A3': '1.53e-05', 'A4': '1.75e-05', 'A5': '2.08e-05', 'A6': '2.44e-05', 'B1': '1.00e-05', 'B2': '1.43e-05', 'B3': '1.45e-05', 'B4': '1.61e-05', 'B5': '1.88e-05', 'B6': '2.19e-05', 'B7': '2.51e-05'}
+X => A1: stable True, tail True, edges True   (left u in [-1.087e-04,-1.060e-04], right u in [3.561e-05,3.830e-05], w=1.000e-05, pieces in slab 9: 33..41)
+X => B1: stable True, tail True, edges True   (left u in [-4.090e-05,-3.821e-05], right u in [1.034e-04,1.061e-04], w=1.000e-05, pieces in slab 9: 9..17)
+A1 => A2: stable True, tail True, edges True   (left u in [-5.227e-05,-4.898e-05], right u in [4.897e-05,5.227e-05], w=1.467e-05, pieces in slab 18: 16..33)
+A2 => A3: stable True, tail True, edges True   (left u in [-5.350e-05,-5.229e-05], right u in [5.230e-05,5.351e-05], w=1.533e-05, pieces in slab 16: 17..32)
+A3 => A4: stable True, tail True, edges True   (left u in [-6.054e-05,-6.009e-05], right u in [6.008e-05,6.053e-05], w=1.748e-05, pieces in slab 16: 17..32)
+A4 => A5: stable True, tail True, edges True   (left u in [-7.202e-05,-7.156e-05], right u in [7.156e-05,7.201e-05], w=2.080e-05, pieces in slab 16: 17..32)
+A5 => A6: stable True, tail True, edges True   (left u in [-8.458e-05,-8.412e-05], right u in [8.411e-05,8.458e-05], w=2.444e-05, pieces in slab 16: 17..32)
+A6 => X: stable True, tail True, edges True   (left u in [-9.040e-05,-8.904e-05], right u in [8.903e-05,9.039e-05], w=2.600e-05, pieces in slab 16: 17..32)
+B1 => B2: stable True, tail True, edges True   (left u in [-5.227e-05,-4.897e-05], right u in [4.897e-05,5.227e-05], w=1.428e-05, pieces in slab 16: 17..32)
+B2 => B3: stable True, tail True, edges True   (left u in [-5.208e-05,-5.088e-05], right u in [5.089e-05,5.209e-05], w=1.452e-05, pieces in slab 16: 17..32)
+B3 => B4: stable True, tail True, edges True   (left u in [-5.744e-05,-5.699e-05], right u in [5.698e-05,5.743e-05], w=1.613e-05, pieces in slab 16: 17..32)
+B4 => B5: stable True, tail True, edges True   (left u in [-6.681e-05,-6.636e-05], right u in [6.635e-05,6.680e-05], w=1.878e-05, pieces in slab 16: 17..32)
+B5 => B6: stable True, tail True, edges True   (left u in [-7.792e-05,-7.747e-05], right u in [7.747e-05,7.792e-05], w=2.192e-05, pieces in slab 16: 17..32)
+B6 => B7: stable True, tail True, edges True   (left u in [-8.925e-05,-8.878e-05], right u in [8.877e-05,8.924e-05], w=2.510e-05, pieces in slab 16: 17..32)
+B7 => X: stable True, tail True, edges True   (left u in [-9.293e-05,-9.158e-05], right u in [9.144e-05,9.279e-05], w=2.600e-05, pieces in slab 16: 17..32)
+section crossings (P-hat well defined, transversal crossing): ERRORS: 777
+    ('X', 'piece_0', 'A1', 'MISSING')
+    ('X', 'piece_1', 'A1', 'MISSING')
+    ('X', 'piece_2', 'A1', 'MISSING')
+    ('X', 'piece_3', 'A1', 'MISSING')
+    ('X', 'piece_4', 'A1', 'MISSING')
+    ('X', 'piece_5', 'A1', 'MISSING')
+    ('X', 'piece_6', 'A1', 'MISSING')
+    ('X', 'piece_7', 'A1', 'MISSING')
+    ('X', 'piece_8', 'A1', 'MISSING')
+    ('X', 'piece_9', 'A1', 'MISSING')
+disjointness of A1 and B1 (from file): DISJOINT [-0.00010351, -3.20836e-05]
+Not all conditions satisfied -- see above.

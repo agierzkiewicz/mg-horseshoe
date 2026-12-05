@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "Computer-assisted proof of symbolic dynamics in the Mackey-Glass equation (n = 9.65)"
+authors:
+  - family-names: Gierzkiewicz
+    given-names: Anna
+    affiliation: "Jagiellonian University in Kraków"
+license: GPL-3.0-only
+# TODO: repository-code: https://github.com/<user>/mg-horseshoe
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Gierzkiewicz
+      given-names: Anna
+    - family-names: Szczelina
+      given-names: Robert
+  title: "Symbolic dynamics in the Mackey-Glass equation for the classical parameter values"
+  year: 2026
