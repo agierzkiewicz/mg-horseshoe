@@ -9,7 +9,7 @@ make -C "$REPO" all
 mkdir -p "$WORK"; cd "$WORK"
 echo "== unpacking data";  cat "$REPO"/data/boxes.tar.xz.part* | tar xJf -
 cp "$REPO"/data/sizes/* .
-cp "$REPO/bin/prepare_coords" "$REPO/bin/phat_image" "$REPO/bin/disjoint" .
+cp "$REPO/bin/prepare_coords" "$REPO/bin/phat_image" "$REPO/bin/disjoint" "$REPO/bin/human_check" .
 echo "== checking data integrity"; sha256sum -c --quiet "$REPO/data/SHA256SUMS"
 echo "== coordinates of the boxes with rigorous inverses (once, about 1 min)"
 ./prepare_coords

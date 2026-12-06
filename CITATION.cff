@@ -1,12 +1,15 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
-title: "Computer-assisted proof of symbolic dynamics in the Mackey-Glass equation (n = 9.65)"
+title: "A topological horseshoe in the Mackey–Glass equation - computer-assisted proof"
 authors:
   - family-names: Gierzkiewicz
     given-names: Anna
     affiliation: "Jagiellonian University in Kraków"
+  - family-names: Szczelina
+    given-names: Robert
+    affiliation: "Jagiellonian University in Kraków"    
 license: GPL-3.0-only
-# TODO: repository-code: https://github.com/<user>/mg-horseshoe
+repository-code: https://github.com/agierzkiewicz/mg-horseshoe
 preferred-citation:
   type: article
   authors:

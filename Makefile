@@ -5,7 +5,7 @@ CXX ?= g++
 CXXFLAGS = $(shell $(DDES_CONFIG) --cflags) -Isrc
 LDLIBS   = $(shell $(DDES_CONFIG) --libs)
 
-RIG  := bin/prepare_coords bin/phat_image bin/disjoint bin/close_pairs
+RIG  := bin/prepare_coords bin/phat_image bin/disjoint bin/close_pairs bin/human_check
 PREP := bin/prep_shoot_loops bin/prep_jacobians bin/prep_jacobians_opt
 
 all: $(RIG)
