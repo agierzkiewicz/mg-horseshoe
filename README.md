@@ -4,7 +4,7 @@ Source code and data for the computer-assisted part of the paper
 
 > A. Gierzkiewicz, R. Szczelina, *Symbolic dynamics in the Mackey–Glass equation for the classical parameter values* (2026).
 
-We prove that the Mackey–Glass equation for $$\gamma=1$$,$$\beta=2$$,$$\n=9.65$$,$$\tau=2$$:
+We prove that the Mackey–Glass equation for $\gamma=1$,$\beta=2$,$\n=9.65$,$\tau=2$:
 
 $$x'(t) = \beta\,\frac{x(t-\tau)}{1+x(t-\tau)^n} - \gamma\,x(t),\qquad \beta=2,\ \gamma=1,\ \tau=2,\ n=9.65,$$
 
@@ -19,7 +19,7 @@ defined as *the first upward crossing of the section of the target set after tim
 
 All computations are done in the rescaled equation with delay 1, i.e. for 
 
-$$y'(t) = -2 y(t) + 4 y(t-1)/(1 + y(t-1)^n) (y(t) = x(2t).$$ 
+$$y'(t) = -2 y(t) + 4 y(t-1)/(1 + y(t-1)^n) \quad y(t) := x(2t).$$ 
 
 The program uses the rigorous integrator for delay differential equations of
 [capdDDEs](https://github.com/robsontpm/capdDDEs) (R. Szczelina, P. Zgliczyński) 
