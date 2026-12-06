@@ -4,7 +4,7 @@ Source code and data for the computer-assisted part of the paper
 
 > A. Gierzkiewicz, R. Szczelina, *Symbolic dynamics in the Mackey–Glass equation for the classical parameter values* (2026).
 
-We prove that the Mackey–Glass equation for $\gamma=1,\beta=2,\n=9.65,\tau=2$:
+We prove that the Mackey–Glass equation:
 
 $$x'(t) = \beta\,\frac{x(t-\tau)}{1+x(t-\tau)^n} - \gamma\,x(t),\qquad \beta=2,\ \gamma=1,\ \tau=2,\ n=9.65,$$
 
