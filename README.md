@@ -24,7 +24,7 @@ $$y'(t) = -2 y(t) + 4 y(t-1)/(1 + y(t-1)^n) \quad y(t) := x(2t).$$
 The program uses the rigorous integrator for delay differential equations of
 [capdDDEs](https://github.com/robsontpm/capdDDEs) (R. Szczelina, P. Zgliczyński) 
 in the (p,n)-representation of the phasespace with $p = 128$, $n = 4$
-(finite-dimensional part of dimension $M = 641$$ plus the tail).
+(finite-dimensional part of dimension $M = 641$ plus the tail).
 
 ## Contents
 
@@ -34,12 +34,13 @@ in the (p,n)-representation of the phasespace with $p = 128$, $n = 4$
 | `src/fastmul.h` | rigorous product of interval matrices in the midpoint-radius form with directed rounding (Rump) | yes |
 | `src/prepare_coords.cpp` | computes once, for every box, the coordinates and the rigorous `C^{-1}` and stores them bit-exactly in `coords_B.bin` | yes |
 | `src/phat_image.cpp` | enclosure of $\hat{P}(piece)$ in the coordinates of the target box and, in the same integration, the proof that $\hat{P}$ is well defined (unique transversal upward crossing after time 5); disjointness of two boxes | **yes - the part of the proof** |
-| `src/human_check.cpp` | a human written check of the program to compute enclosure of $\hat{P}(piece)$, as described in `src/phat_image.cpp` | **yes - the part of the proof** |
+| `src/human_check.cpp` | a human written check of the program to compute enclosure of $\hat{P}(piece)$, as described in `src/phat_image.cpp` | independent check, **work in progress** (see below) |
+| `src/check_positivity.cpp` | all functions in the 14 boxes take values in $[0.383, 0.872]$, so the boxes lie in the cone of positive functions on which the equation is considered ($x^n$ with $n = 9.65$) | **yes - the part of the proof** |
 | `src/disjoint.cpp` | pairwise disjointness of all 14 boxes (91 pairs) | yes |
 | `src/close_pairs.cpp` | details for the pairs of boxes lying close to each other (table in the paper) | yes (not needed) |
-| `scripts/verify_graph.py` | runs `phat_image` in parallel and compares the enclosures: conditions (CC1)–(CC3) of Lemma 26 in [SZ24] for every edge, section checks, disjointness of A1 and B1 | **partly**: compares interval bounds from text files which might be off by machine precision |
-| `scripts/run_human_proof.sh` | runs `human_check` in parallel veryfing conditions (CC1)–(CC3) of Lemma 26 in [SZ24] for every covering. | **yes - the proof** - compares the sets inside the program using rigorous enclosures and functions from `CAPD` |
-| `scripts/human-jons.sh` | List of jobs to be executed by `run_human_proof`. One may run single commands from this file, instead of running everything in parallel. |  |
+| `scripts/verify_graph.py` | runs `phat_image` in parallel and compares the enclosures: conditions (CC1)–(CC3) of Lemma 26 in [SZ24] for every edge, section checks, disjointness of A1 and B1 and of the return domains $\hat P^{-1}_{X\to A1}(A1)$, $\hat P^{-1}_{X\to B1}(B1)$ in X | **partly**: compares interval bounds from text files which might be off by machine precision |
+| `scripts/run_human_proof.sh` | runs `human_check` in parallel veryfing conditions (CC1)–(CC3) of Lemma 26 in [SZ24] for every covering. | work in progress - compares the sets inside the program using rigorous enclosures and functions from `CAPD` |
+| `scripts/human-jobs.txt` | List of jobs to be executed by `run_human_proof`. One may run single commands from this file, instead of running everything in parallel. |  |
 | `scripts/check_tails.py` | Checks (CC1) for **all** pieces and edges | **partly**: compares interval bounds from text files which might be off by machine precision |
 | `scripts/run_proof.sh` | the whole proof in one command (AI version) - extracts data needed for computation, generates binary exact representation, then runs `verify_graph` and `check_tails`. Needed for human check. | |
 | `scripts/figures/` | non-rigorous figure of the paper (loops and boxes on the attractor) | no |
@@ -52,9 +53,27 @@ in the (p,n)-representation of the phasespace with $p = 128$, $n = 4$
 The data files were produced by non-rigorous computations, but they only **define** the sets
 (centres, coordinate matrices, sections, sizes). Every inequality of the proof is checked on interval
 enclosures computed from these data, so any potential errors that appear in the preparation of the data 
-can only make the verification fail. We only need the programs `phat_image.cpp` and/or `human_check.cpp` to be fully
-correct. The program `human_check.cpp` is fairly simple and we are confident it is correct, therefore
-the non-rigorously generated data is a true witness to the existence of chaos in the Mackey-Glass equation.
+can only make the verification fail. We only need the program `phat_image.cpp` (and `check_positivity.cpp`, `disjoint.cpp`) to be fully
+correct; the comparisons of its interval output are done by `verify_graph.py`.
+The program `human_check.cpp` is a simpler, independently written check of the same enclosures. It is
+still being completed: it does not yet include the thickness of the source box in the direction
+transversal to the section (the `TODO` in the code), does not check the orientation of the images of the
+two edges, and always exits with status 0, so its output has to be inspected by hand (see below).
+
+### The covering condition
+
+For every edge `SRC => DST` we verify the conditions of Lemma 26 in [SZ24] (one unstable direction):
+(CC1) the tail of the image lies in the tail of `DST`; (CC2) the images of the two edges `z1 = ±w_SRC`
+lie on opposite sides of the slab `|z1| <= w_DST`; (CC3) **every piece whose image can meet the slab
+`|z1| <= w_DST` has the stable part of the image strictly inside the stable radii of `DST`**.
+Note that it is not enough to check that the image misses the entry set of `DST` (the form in which
+condition (CC3) is stated in Lemma 8 of [GSz25]): the map $P(u,v) = (2u,2)$ on $[-1,1]^2$ misses the
+entry set and stretches across in $u$, but has no fixed point.
+
+Moreover, the two loops start from disjoint parts of `X`: the pieces of `X` mapped into the slab of `A1`
+are pieces 33–41 of 50 ($z_1 \in [0.32, 0.68]\,w_X$), and those mapped into the slab of `B1` are pieces
+9–17 ($z_1 \in [-0.64, -0.28]\,w_X$). (Disjointness of `A1` and `B1` alone would not suffice, since
+the maps `X -> A1` and `X -> B1` go to different sections.)
 
 ### The sets
 
@@ -122,7 +141,7 @@ Or (better) you can pass them to make during the build step with the following c
 ## Running the proof
 
 ```bash
-make                                   # builds bin/prepare_coords, bin/phat_image, bin/disjoint, bin/close_pairs
+make                                   # builds bin/prepare_coords, bin/phat_image, bin/disjoint, bin/close_pairs, bin/human_check, bin/check_positivity
 chmod a+x scripts/run_proof.sh         # add necessary permisions
 chmod a+x scripts/run_human_proof.sh   # add necessary permisions
 scripts/run_proof.sh run 8             # working directory 'run', 8 parallel jobs
@@ -134,17 +153,18 @@ You can change the name `run` in the script to your own directory, but then it m
 encourage it. You should change 8 to the number of logical processors available in your system (see output of `nproc` terminal command).
 
 1. `prepare_coords`: the coordinates and the rigorous inverses of the 14 boxes (once, about 1 min);
+   then `check_positivity`: all functions in the boxes are positive (less than a second);
 2. `verify_graph.py --verify`: for each of the 15 edges and each of the 50 pieces of the source box along `z1`
    and its two edges `z1 = ±w` (728 runs of `phat_image` giving 780 enclosures; about 8 s per run with one
    target on one core), the enclosure of the image in the target coordinates and the check that `P-hat` is well
-   defined; then the comparisons;
+   defined; then the comparisons, including the disjointness of the return domains in `X`;
 3. `check_tails.py`: (CC1) for all pieces and edges;
 4. `disjoint`: pairwise disjointness of all boxes (a few seconds).
 
-The run ends with `ALL COVERING RELATIONS IN THE GRAPH VERIFIED`, `(CC1) for whole sets: OK`
+The run prints `ALL BOXES CONSIST OF POSITIVE FUNCTIONS` and ends with `ALL COVERING RELATIONS IN THE GRAPH VERIFIED`, `(CC1) for whole sets: OK`
 and `ALL 91 PAIRS DISJOINT`. Total time: about 15 minutes on 32 threads (about 1 hour on 2 cores).
 
-Note: `run_human_proof.sh` is much slower. You need to check results by hand inside the `./run` directory,
+Note: `run_human_proof.sh` is much slower (and is still being completed, see above). You need to check results by hand inside the `./run` directory,
 look for files of the form `HUMAN_*`. If there is `FAIL` in any of those files, that means the proof did not succeded,
 in such a case please contact us as soon as possible!
 
@@ -161,17 +181,22 @@ You might replace `./phat_image` with `./human_check`.
 To re-check the comparisons on the published enclosures without recomputing them:
 
 ```bash
-mkdir check && cd check && tar xJf ../results/images.tar.xz && cp ../data/sizes/state_graph.npz .
-python3 ../scripts/verify_graph.py --check-only     # (CC2), (CC3), tails in the slab, section checks (chk_*)
+mkdir check && cd check && tar xJf ../results/images.tar.xz
+cp ../data/sizes/state_graph.npz ../results/disjoint_A1_B1.txt .
+python3 ../scripts/verify_graph.py --check-only     # (CC2), (CC3), tails in the slab, section checks (chk_*), return domains
 python3 ../scripts/check_tails.py                   # (CC1) for all pieces and edges
 ```
 
 ## Results (`results/`)
 
-All files except `iteration_log.txt` come from one full run of `scripts/run_proof.sh` with the code of this
+All files except `iteration_log.txt`, `disjoint_A1_B1.txt` and `positivity.txt` come from one full run of `scripts/run_proof.sh` with the code of this
 repository (2 cores, 69 minutes):
 
-* `verify_log.txt`, `verify_graph.json` — the verification of all 15 covering relations and of the crossings;
+* `verify_log.txt`, `verify_graph.json` — the verification of all 15 covering relations and of the crossings
+  (the keys `return_domains_in_X` and `return_domains_disjoint` were added later by `verify_graph.py --check-only`
+  on the published enclosures `images.tar.xz`);
+* `disjoint_A1_B1.txt` — the disjointness of `A1` and `B1` (`phat_image A1 disjoint -- B1`, needed by `--check-only`);
+* `positivity.txt` — the range of values of the functions in every box (`check_positivity`);
 * `images.tar.xz` — the 780 enclosures `img_SRC_TAG__DST.txt` (image in target coordinates, tail, return time)
   and the 780 files `chk_SRC_TAG__DST.txt` of the section checks;
 * `check_tails.txt` — (CC1) for all pieces and edges;

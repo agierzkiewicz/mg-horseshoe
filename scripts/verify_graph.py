@@ -19,7 +19,9 @@ this script only runs it in parallel and COMPARES the interval enclosures it wri
    (CC2) the images of the edges z1 = -w and z1 = +w lie on opposite sides of the slab |z1| <= w_DST;
    and P-hat is well defined (first transversal upward crossing after time 5) on every piece and edge
    (files chk_*.txt written by phat_image start with "OK");
-  plus the disjointness of A1 and B1.
+  plus the disjointness of A1 and B1 and of the return domains in X: the pieces of X mapped into
+  the slab of A1 and those mapped into the slab of B1 lie in disjoint bands of z1 (this, not the
+  disjointness of A1 and B1, is what makes the two loops start from disjoint parts of X).
 
 Modes:
   default   : iterate the stable radii r and tails Xi until they are self-consistent
@@ -188,13 +190,36 @@ for b in bad[:10]: print('   ', b)
 allok &= not bad
 if a.check_only:
     f = 'disjoint_A1_B1.txt'
-    line = open(f).read().strip() if os.path.exists(f) else 'MISSING'
+    line = open(f).read().strip() if os.path.exists(f) else 'MISSING (copy results/disjoint_A1_B1.txt here)'
     print('disjointness of A1 and B1 (from file):', line, flush=True); djok = line.startswith('DISJOINT')
 else:
     dj = subprocess.run([a.bin, 'A1', 'disjoint', '--', 'B1'], capture_output=True, text=True)
     print('disjointness of A1 and B1:', dj.stderr.strip().split('\n')[-1], flush=True); djok = dj.returncode == 0
 allok &= djok
-report['sections_ok'] = not bad; report['A1_B1_disjoint'] = djok; report['all_ok'] = bool(allok)
+
+# Disjointness of the return domains A0 = P^{-1}_{X->A1}(A1) and B0 = P^{-1}_{X->B1}(B1) in X.
+# It does NOT follow from A1 and B1 being disjoint (the two maps go to different sections). A point of X
+# whose image lies in A1 belongs to a piece of X whose image enclosure meets the slab |z1| <= w_A1 (the
+# pieces cover [-w_X, w_X], every piece is enclosed outward by phat_image); the same for B1. The ends of the
+# pieces are computed with the same double expression as in phat_image.cpp, so the comparison is exact.
+def piece_ends(b, i):
+    lo = -w[b] + 2.0 * w[b] * i / a.pieces
+    hi = w[b] if i == a.pieces - 1 else -w[b] + 2.0 * w[b] * (i + 1) / a.pieces
+    return lo, hi
+iA, iB = report['X->A1']['pieces_in_slab'], report['X->B1']['pieces_in_slab']
+if iA and iB:
+    loA, hiA = min(piece_ends('X', i)[0] for i in iA), max(piece_ends('X', i)[1] for i in iA)
+    loB, hiB = min(piece_ends('X', i)[0] for i in iB), max(piece_ends('X', i)[1] for i in iB)
+    bandok = bool(hiB < loA or hiA < loB)
+    print(f'return domains in X: to A1 pieces {iA[0]}..{iA[-1]}, z1 in [{loA / w["X"]:+.4f}, {hiA / w["X"]:+.4f}] w_X; '
+          f'to B1 pieces {iB[0]}..{iB[-1]}, z1 in [{loB / w["X"]:+.4f}, {hiB / w["X"]:+.4f}] w_X -> '
+          f'{"DISJOINT" if bandok else "NOT PROVEN"}', flush=True)
+    report['return_domains_in_X'] = dict(A1_pieces=iA, B1_pieces=iB, A1_band=[loA, hiA], B1_band=[loB, hiB], disjoint=bandok)
+else:
+    bandok = False; print('return domains in X: no piece mapped into the slab of A1 or B1', flush=True)
+allok &= bandok
+report['sections_ok'] = not bad; report['A1_B1_disjoint'] = djok; report['return_domains_disjoint'] = bandok
+report['all_ok'] = bool(allok)
 json.dump(report, open('verify_graph.json', 'w'), indent=1)
 print('ALL COVERING RELATIONS IN THE GRAPH VERIFIED' if allok else 'Not all conditions satisfied -- see above.')
 sys.exit(0 if allok else 2)

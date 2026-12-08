@@ -497,7 +497,41 @@
   ],
   "w_dst": 2.6e-05
  },
+ "return_domains_in_X": {
+  "A1_pieces": [
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ],
+  "B1_pieces": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "A1_band": [
+   8.319999999999998e-06,
+   1.7679999999999997e-05
+  ],
+  "B1_band": [
+   -1.6639999999999997e-05,
+   -7.279999999999998e-06
+  ],
+  "disjoint": true
+ },
  "sections_ok": true,
  "A1_B1_disjoint": true,
+ "return_domains_disjoint": true,
  "all_ok": true
 }
