@@ -80,10 +80,6 @@ inline double loadScalar(const std::string& filepath) { return loadDVector(filep
 /////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
 int main(int argc, char** argv) {
-
-    capd::DVector a(3);
-    capd::IVector b (a);
-
     // we adapt the same format for input, just in case. We do not do multiple DST.
     // we keep everything simple. We use capdDDEs to compute Poincare image.
     if (argc < 5) { cerr << "usage: " << argv[0] << " SRC MODE [i m] -- DST1" << endl; return 1; }
