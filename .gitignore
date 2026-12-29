@@ -3,4 +3,3 @@ run/
 check/
 *.o
 __pycache__/
-__pycache__/

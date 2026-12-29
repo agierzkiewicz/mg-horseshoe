@@ -21,8 +21,8 @@
 #   4. monodromies along the loops, time-optimal sections                          (src/prep/jacobians.cpp, sections.py)
 #   5. derivatives for the optimal sections, coordinate matrices, data files       (src/prep/jacobians_opt.cpp, coords.py, export_boxes.py)
 #   6. sizes w, r, Xi: iteration with rigorous enclosures, then the verification  (src/prepare_coords.cpp, scripts/verify_graph.py)
-# Time: steps 1-5 take a few minutes; step 6 runs phat_image about 3 x 700 + 780 times (about 8 s each), i.e. about
-# 15 minutes on 32 threads.
+# Time: steps 1-5 take a few minutes; step 6 runs phat_image about 3 x 700 + 780 times (about 8 s each), i.e. under
+# an hour on 32 threads.
 # Copyright (C) 2026 Anna Gierzkiewicz. Licensed under the GNU GPL v3 (see LICENSE).
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"; P="$REPO/scripts/prep"

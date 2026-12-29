@@ -1,0 +1,226 @@
+== 1. Python model of the attractor
+J1 (-17.0, -5.6)  f2 range -19.789 5.328  monotone: False  endpoints -> 5.328 -19.789  max leaf offset of image 0.0231
+J2 (-4.8, 2.3)  f2 range -20.018 9.601  monotone: True  endpoints -> -20.018 9.601  max leaf offset of image 0.0
+need each image to cover [ -17.0 , 2.3 ] with margin
+box length 2.0: number 10, sagitta max 0.7938, median 0.0188
+box length 1.0: number 20, sagitta max 0.2765, median 0.0047
+box length 0.5: number 39, sagitta max 0.0930, median 0.0012
+== 2. initial guesses at sigma = 0.809 and the two loops in the model
+xa 641 [0.86097695 0.85199054 1.16051843]
+ua 641 [-0.01065734 -0.0106934   0.00766444]
+xa: recomputed vs reference (data/prep): max |diff| = 2.97e-07
+ua: recomputed vs reference (data/prep): max |diff| = 3.85e-09
+m = 7 P-hat steps: t* = sigma - sigma0 = 2.1323e-05, slope dg/dt = 12177.5
+m = 8 P-hat steps: t* = sigma - sigma0 = -2.9200e-05, slope dg/dt = 50791.1
+== 3. Newton shooting of the loops (shoot_loops)
+pass 0 loop 7: t* = 3.96092e-05  dg/dt = 12207.5  g = 1.08126e-10
+pass 0 loop 8: t* = -1.06866e-05  dg/dt = 50901.1  g = -2.66544e-10
+  recentre: |y0 - xa|_inf = 0.0262104, along-u shift 1.08126e-10
+pass 1 loop 7: t* = 0.00332299  dg/dt = 12195.5  g = 1.64392e-05
+pass 1 loop 8: t* = 0.00327265  dg/dt = 50860.6  g = -1.46631e-10
+  recentre: |y0 - xa|_inf = 8.69589e-05, along-u shift 1.64392e-05
+pass 2 loop 7: t* = 0.00330656  dg/dt = 12196.3  g = -1.96114e-11
+pass 2 loop 8: t* = 0.00325622  dg/dt = 50863.7  g = 1.2595e-10
+  recentre: |y0 - xa|_inf = 1.0392e-10, along-u shift -1.96114e-11
+pass 3 loop 7: t* = 0.00330683  dg/dt = 12192.3  g = 2.41413e-12
+pass 3 loop 8: t* = 0.00325628  dg/dt = 50847.8  g = 2.21433e-10
+  recentre: |y0 - xa|_inf = 0.0173576, along-u shift 0.00328139
+pass 4 loop 7: t* = 2.62467e-05  dg/dt = 12187.3  g = 5.57563e-11
+pass 4 loop 8: t* = -2.43259e-05  dg/dt = 50824.8  g = 4.5109e-10
+loop 0: return offset from X centre (inf) = 2.95028e-10
+loop 1: return offset from X centre (inf) = 8.66023e-07
+== 4. monodromies along the loops (32 parallel jobs) and time-optimal sections
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+eigenvalue closest to 1 (loop A composite): (1.000009690916795+0j)
+loop B eigenvalue closest to 1: (0.999991090789421+0j)   |sX_A - sX_B|/|sX| = 1.3600271437211993e-05
+consistency at X: 9.690917685808348e-06
+consistency at X: 8.909206071427416e-06
+X s.f = 1.0  |s|= 2.787
+A6 s.f = 1.0  |s|= 1.249
+A5 s.f = 1.0  |s|= 1.17
+A4 s.f = 1.0  |s|= 1.145
+A3 s.f = 1.0  |s|= 1.143
+A2 s.f = 1.0  |s|= 0.526
+A1 s.f = 1.0  |s|= 2.525
+B7 s.f = 1.0  |s|= 1.249
+B6 s.f = 1.0  |s|= 1.169
+B5 s.f = 1.0  |s|= 1.143
+B4 s.f = 1.0  |s|= 1.139
+B3 s.f = 1.0  |s|= 1.142
+B2 s.f = 1.0  |s|= 0.526
+B1 s.f = 1.0  |s|= 2.525
+== 5. derivatives for the optimal sections, coordinates, data files
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+req/max: 640 6400
+chain1_3 -> B4: time 5.26392, |P(x) - xbar_dst|_inf = 0
+chain1_4 -> B5: time 5.26585, |P(x) - xbar_dst|_inf = 0
+chain1_5 -> B6: time 5.26575, |P(x) - xbar_dst|_inf = 0
+chain1_7 -> X: time 5.26824, |P(x) - xbar_dst|_inf = 7.20013e-07
+chain1_6 -> B7: time 5.26576, |P(x) - xbar_dst|_inf = 0
+chain0_3 -> A4: time 5.26391, |P(x) - xbar_dst|_inf = 0
+chain1_1 -> B2: time 5.95968, |P(x) - xbar_dst|_inf = 0
+chain1_2 -> B3: time 6.06952, |P(x) - xbar_dst|_inf = 0
+chain0_5 -> A6: time 5.26576, |P(x) - xbar_dst|_inf = 0
+chain0_6 -> X: time 5.26824, |P(x) - xbar_dst|_inf = 3.20806e-10
+chain0_4 -> A5: time 5.26582, |P(x) - xbar_dst|_inf = 0
+chain1_0 -> B1: time 5.31476, |P(x) - xbar_dst|_inf = 0
+chain0_0 -> A1: time 5.31477, |P(x) - xbar_dst|_inf = 0
+chain0_1 -> A2: time 5.95971, |P(x) - xbar_dst|_inf = 0
+chain0_2 -> A3: time 6.06946, |P(x) - xbar_dst|_inf = 0
+loop A: returning tangent vs X tangent cos = 0.9923684411
+loop A: stretch factors [2.726 5.062 3.606 3.935 4.107 4.055 3.671]  product 11970.282697976525
+loop B: returning tangent vs X tangent cos = 0.9923684431
+loop B: stretch factors [2.726 5.062 3.606 3.939 4.126 4.138 4.061 3.672]  product 49920.300834779955
+loop A: returning tangent vs X tangent cos = 1.0000000000
+loop A: stretch factors [2.775 5.062 3.606 3.935 4.107 4.055 3.671]  product 12186.849174047424
+loop B: returning tangent vs X tangent cos = 1.0000000000
+loop B: stretch factors [2.775 5.062 3.606 3.939 4.126 4.138 4.061 3.672]  product 50823.4880020828
+loop A: returning tangent vs X tangent cos = 1.0000000000
+loop A: stretch factors [2.775 5.062 3.606 3.935 4.107 4.055 3.671]  product 12186.849174047422
+loop B: returning tangent vs X tangent cos = 1.0000000000
+loop B: stretch factors [2.775 5.062 3.606 3.939 4.126 4.138 4.061 3.672]  product 50823.4880020828
+X cond 145.7  sigma.u = -2.3e-17
+A1 cond 120.5  sigma.u = -4.7e-16
+A2 cond 56.5  sigma.u = 3.1e-17
+A3 cond 25.4  sigma.u = 3.3e-17
+A4 cond 25.2  sigma.u = 7.5e-18
+A5 cond 26.0  sigma.u = -3.9e-18
+A6 cond 29.1  sigma.u = -7.9e-18
+B1 cond 120.6  sigma.u = -3.9e-16
+B2 cond 56.5  sigma.u = 5.9e-17
+B3 cond 25.4  sigma.u = -1.5e-17
+B4 cond 25.0  sigma.u = -1.3e-17
+B5 cond 25.1  sigma.u = -7.9e-18
+B6 cond 26.0  sigma.u = 4.6e-18
+B7 cond 29.1  sigma.u = 2.7e-18
+A: X->A1: B11=    2.775 |Bss|=0.750 |B1s|=8.5e-14 |Bs1|=5.9e-16
+A: A1->A2: B11=    5.062 |Bss|=0.257 |B1s|=3.4e-13 |Bs1|=2.2e-15
+A: A2->A3: B11=    3.606 |Bss|=0.431 |B1s|=1.2e-13 |Bs1|=9.3e-16
+A: A3->A4: B11=    3.935 |Bss|=0.395 |B1s|=4.6e-14 |Bs1|=4.1e-16
+A: A4->A5: B11=    4.107 |Bss|=0.398 |B1s|=6.4e-14 |Bs1|=3.3e-16
+A: A5->A6: B11=    4.055 |Bss|=0.392 |B1s|=3.6e-14 |Bs1|=3.9e-16
+A: A6->X: B11=    3.671 |Bss|=0.425 |B1s|=3.2e-14 |Bs1|=6.1e-16
+B: X->B1: B11=    2.775 |Bss|=0.750 |B1s|=1.4e-03 |Bs1|=4.0e-16
+B: B1->B2: B11=    5.062 |Bss|=0.257 |B1s|=5.9e-13 |Bs1|=1.7e-15
+B: B2->B3: B11=    3.606 |Bss|=0.431 |B1s|=1.3e-13 |Bs1|=9.6e-16
+B: B3->B4: B11=    3.939 |Bss|=0.396 |B1s|=3.8e-14 |Bs1|=4.1e-16
+B: B4->B5: B11=    4.126 |Bss|=0.399 |B1s|=4.0e-14 |Bs1|=3.7e-16
+B: B5->B6: B11=    4.138 |Bss|=0.398 |B1s|=3.8e-14 |Bs1|=4.0e-16
+B: B6->B7: B11=    4.061 |Bss|=0.392 |B1s|=3.5e-14 |Bs1|=4.7e-16
+B: B7->X: B11=    3.672 |Bss|=0.425 |B1s|=3.9e-14 |Bs1|=1.6e-08
+largest relative difference to ref : {'xbar': '0.0e+00', 's': '1.8e-13', 'c': '2.2e-13', 'C2': '2.5e-14'}
+== 6. sizes of the sets: iteration with rigorous enclosures and verification
+coords_X.bin written
+coords_A1.bin written
+coords_A2.bin written
+coords_A3.bin written
+coords_A4.bin written
+coords_A5.bin written
+coords_A6.bin written
+coords_B1.bin written
+coords_B2.bin written
+coords_B3.bin written
+coords_B4.bin written
+coords_B5.bin written
+coords_B6.bin written
+coords_B7.bin written
+loop A: margin per step c = 3.451
+loop B: margin per step c = 3.545
+w = {'X': '2.60e-05', 'A1': '1.00e-05', 'A2': '1.47e-05', 'A3': '1.53e-05', 'A4': '1.75e-05', 'A5': '2.08e-05', 'A6': '2.44e-05', 'B1': '1.00e-05', 'B2': '1.43e-05', 'B3': '1.45e-05', 'B4': '1.61e-05', 'B5': '1.88e-05', 'B6': '2.19e-05', 'B7': '2.51e-05'}
+it0 A6->X: pieces in slab 16, stable part 2.635, tail 0.660
+it0 B7->X: pieces in slab 16, stable part 2.648, tail 0.660
+it0 X->A1: pieces in slab 10, stable part 2.360, tail 1.009
+it0 A1->A2: pieces in slab 18, stable part 1.909, tail 1.039
+it0 A2->A3: pieces in slab 16, stable part 1.702, tail 0.479
+it0 A3->A4: pieces in slab 16, stable part 0.953, tail 0.516
+it0 A4->A5: pieces in slab 16, stable part 0.956, tail 0.520
+it0 A5->A6: pieces in slab 16, stable part 1.000, tail 0.547
+it0 X->B1: pieces in slab 10, stable part 2.362, tail 1.009
+it0 B1->B2: pieces in slab 18, stable part 1.909, tail 1.039
+it0 B2->B3: pieces in slab 16, stable part 1.701, tail 0.478
+it0 B3->B4: pieces in slab 16, stable part 0.949, tail 0.514
+it0 B4->B5: pieces in slab 16, stable part 0.937, tail 0.514
+it0 B5->B6: pieces in slab 16, stable part 0.957, tail 0.520
+it0 B6->B7: pieces in slab 16, stable part 1.001, tail 0.547
+it1 A6->X: pieces in slab 16, stable part 0.801, tail 0.909
+it1 B7->X: pieces in slab 16, stable part 0.824, tail 0.909
+it1 X->A1: pieces in slab 9, stable part 1.050, tail 0.909
+it1 A1->A2: pieces in slab 18, stable part 0.878, tail 0.909
+it1 A2->A3: pieces in slab 16, stable part 0.816, tail 0.909
+it1 A3->A4: pieces in slab 16, stable part 0.842, tail 0.909
+it1 A4->A5: pieces in slab 16, stable part 0.558, tail 0.909
+it1 A5->A6: pieces in slab 16, stable part 0.595, tail 0.909
+it1 X->B1: pieces in slab 9, stable part 1.050, tail 0.909
+it1 B1->B2: pieces in slab 16, stable part 0.879, tail 0.909
+it1 B2->B3: pieces in slab 16, stable part 0.815, tail 0.909
+it1 B3->B4: pieces in slab 16, stable part 0.842, tail 0.909
+it1 B4->B5: pieces in slab 16, stable part 0.546, tail 0.909
+it1 B5->B6: pieces in slab 16, stable part 0.561, tail 0.909
+it1 B6->B7: pieces in slab 16, stable part 0.601, tail 0.909
+it2 A6->X: pieces in slab 16, stable part 0.904, tail 0.909
+it2 B7->X: pieces in slab 16, stable part 0.907, tail 0.909
+it2 X->A1: pieces in slab 9, stable part 0.846, tail 0.909
+it2 A1->A2: pieces in slab 18, stable part 0.893, tail 0.909
+it2 A2->A3: pieces in slab 16, stable part 0.901, tail 0.909
+it2 A3->A4: pieces in slab 16, stable part 0.905, tail 0.909
+it2 A4->A5: pieces in slab 16, stable part 0.907, tail 0.909
+it2 A5->A6: pieces in slab 16, stable part 0.907, tail 0.909
+it2 X->B1: pieces in slab 9, stable part 0.846, tail 0.909
+it2 B1->B2: pieces in slab 16, stable part 0.893, tail 0.909
+it2 B2->B3: pieces in slab 16, stable part 0.901, tail 0.909
+it2 B3->B4: pieces in slab 16, stable part 0.905, tail 0.909
+it2 B4->B5: pieces in slab 16, stable part 0.907, tail 0.909
+it2 B5->B6: pieces in slab 16, stable part 0.907, tail 0.909
+it2 B6->B7: pieces in slab 16, stable part 0.907, tail 0.909
+Sizes self-consistent in iteration 2
+X => A1: stable True, tail True, edges True   (left u in [-1.087e-04,-1.060e-04], right u in [3.561e-05,3.831e-05], w=1.000e-05, pieces in slab 9: 33..41)
+X => B1: stable True, tail True, edges True   (left u in [-4.090e-05,-3.820e-05], right u in [1.034e-04,1.061e-04], w=1.000e-05, pieces in slab 9: 9..17)
+A1 => A2: stable True, tail True, edges True   (left u in [-5.227e-05,-4.898e-05], right u in [4.897e-05,5.227e-05], w=1.467e-05, pieces in slab 18: 16..33)
+A2 => A3: stable True, tail True, edges True   (left u in [-5.350e-05,-5.229e-05], right u in [5.230e-05,5.351e-05], w=1.533e-05, pieces in slab 16: 17..32)
+A3 => A4: stable True, tail True, edges True   (left u in [-6.054e-05,-6.009e-05], right u in [6.008e-05,6.053e-05], w=1.748e-05, pieces in slab 16: 17..32)
+A4 => A5: stable True, tail True, edges True   (left u in [-7.202e-05,-7.156e-05], right u in [7.156e-05,7.201e-05], w=2.080e-05, pieces in slab 16: 17..32)
+A5 => A6: stable True, tail True, edges True   (left u in [-8.458e-05,-8.412e-05], right u in [8.411e-05,8.458e-05], w=2.444e-05, pieces in slab 16: 17..32)
+A6 => X: stable True, tail True, edges True   (left u in [-9.040e-05,-8.904e-05], right u in [8.903e-05,9.039e-05], w=2.600e-05, pieces in slab 16: 17..32)
+B1 => B2: stable True, tail True, edges True   (left u in [-5.227e-05,-4.897e-05], right u in [4.897e-05,5.227e-05], w=1.428e-05, pieces in slab 16: 17..32)
+B2 => B3: stable True, tail True, edges True   (left u in [-5.208e-05,-5.088e-05], right u in [5.089e-05,5.209e-05], w=1.452e-05, pieces in slab 16: 17..32)
+B3 => B4: stable True, tail True, edges True   (left u in [-5.744e-05,-5.699e-05], right u in [5.698e-05,5.743e-05], w=1.613e-05, pieces in slab 16: 17..32)
+B4 => B5: stable True, tail True, edges True   (left u in [-6.681e-05,-6.636e-05], right u in [6.635e-05,6.680e-05], w=1.878e-05, pieces in slab 16: 17..32)
+B5 => B6: stable True, tail True, edges True   (left u in [-7.792e-05,-7.747e-05], right u in [7.747e-05,7.792e-05], w=2.192e-05, pieces in slab 16: 17..32)
+B6 => B7: stable True, tail True, edges True   (left u in [-8.925e-05,-8.878e-05], right u in [8.877e-05,8.924e-05], w=2.510e-05, pieces in slab 16: 17..32)
+B7 => X: stable True, tail True, edges True   (left u in [-9.293e-05,-9.158e-05], right u in [9.144e-05,9.279e-05], w=2.600e-05, pieces in slab 16: 17..32)
+section crossings (P-hat well defined, transversal crossing): OK
+disjointness of A1 and B1: box B1 in coordinates of A1: u = [-0.000103524, -3.20702e-05] vs w = 1e-05 -> DISJOINT
+return domains in X: to A1 pieces 33..41, z1 in [+0.3200, +0.6800] w_X; to B1 pieces 9..17, z1 in [-0.6400, -0.2800] w_X -> DISJOINT
+ALL COVERING RELATIONS IN THE GRAPH VERIFIED
+w: largest relative difference to the reference sizes 0.00e+00
+r: largest relative difference to the reference sizes 9.60e-01
+Xi: largest relative difference to the reference sizes 8.12e-08
+== done: the data files (xbar_B, C2_B, s_B, c_B, w_B, r_B, Xi_B) are in ../prep_run

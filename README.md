@@ -193,11 +193,13 @@ The data in `data/boxes.tar.xz.part*` and `data/sizes/` were found by the non-ri
 not a part of the proof (the rigorous programs only use the resulting files, which define the sets), but they can be
 reproduced with
 ```bash
-scripts/prep/run_prep.sh prep_run 32            # about 15 minutes on 32 threads; --no-sizes: steps 1-5 only (a few minutes)
+scripts/prep/run_prep.sh prep_run 32            # under an hour on 32 threads; --no-sizes: steps 1-5 only (a few minutes)
 scripts/prep/run_prep.sh prep_run 32 --prep-bin DIR   # with the static reference binaries of the preparation programs (see below)
 ```
-which also compares the result with the data of the proof. Steps 1–5 reproduce the centres `xbar_B` and the section
-data `s_B`, `c_B` bit-exactly, and the coordinate matrices `C2_B` up to the last bit (relative difference $2\cdot 10^{-16}$).
+which also compares the result with the data of the proof. Steps 1–5 reproduce the centres `xbar_B` bit-exactly; the section
+data `s_B`, `c_B` and the coordinate matrices `C2_B`, which also depend on NumPy/LAPACK (eigenvectors, least squares),
+agree with `data/` up to a relative difference of about $2\cdot10^{-13}$ (in the original environment: bit-exactly, and
+up to $2\cdot10^{-16}$ for `C2_B`).
 
 | step | program | input → output |
 |---|---|---|
@@ -220,14 +222,18 @@ Remarks.
   NumPy/LAPACK give differences up to $10^{-7}$ in the high-order coefficients, which is enough to send the shooting
   to other loops. Therefore `run_prep.sh` uses the reference initial guesses `data/prep/xa.txt`, `data/prep/ua.txt`
   (computed by `make_initial_guess.py` in the original environment) and prints how far the recomputed ones are;
-  `--regen-guess` uses the recomputed ones. With the reference guesses steps 1–5 reproduce `data/` bit-exactly
-  (tested with g++ 13, capdDDEs `0162b61`, CAPD `93429cd`; `--prep-bin DIR` runs statically linked reference binaries
+  `--regen-guess` uses the recomputed ones. With the reference guesses the shooting reproduces the loops of `data/`
+  bit-exactly (tested on two machines, capdDDEs `0162b61`, CAPD `93429cd`; `--prep-bin DIR` runs statically linked reference binaries
   of the three preparation programs instead of building them). The rigorous part of the proof does not depend on this.
 * With `--model` the Python model is recomputed instead of using the saved files; it agrees with them up to about
   $10^{-8}$ (the parametrisation of $W^u$ depends on the computed multiplier), so the sets then agree with `data/`
   only approximately.
 * The sizes in step 6 are computed by the current `phat_image`; the original sizes were found with an earlier,
   slower version of the same computation, so they may differ slightly (`compare_sizes.py` reports the differences).
+  In the reproduction (`results/prep_reproduction_log.txt`, 32 threads, under an hour) the half-widths `w_B` agree
+  exactly, the tail bounds `Xi_B` up to $10^{-7}$, the stable radii above $10^{-9}$ up to 0.1%, and the smallest radii
+  (below $10^{-11}$, high-order jet coefficients) come out up to 25 times smaller, as the current `phat_image` gives
+  tighter enclosures there; all 15 covering relations are verified with these sizes too.
   The proof uses exactly the sizes in `data/sizes/`.
 
 ## Results (`results/`)
@@ -240,6 +246,7 @@ repository (2 cores, 69 minutes):
   on the published enclosures `images.tar.xz`);
 * `disjoint_A1_B1.txt` — the disjointness of `A1` and `B1` (`phat_image A1 disjoint -- B1`, needed by `--check-only`);
 * `positivity.txt` — the range of values of the functions in every box (`check_positivity`);
+* `prep_reproduction_log.txt` — the log of `scripts/prep/run_prep.sh` reproducing the preparation of the sets (steps 1–6);
 * `images.tar.xz` — the 780 enclosures `img_SRC_TAG__DST.txt` (image in target coordinates, tail, return time)
   and the 780 files `chk_SRC_TAG__DST.txt` of the section checks;
 * `check_tails.txt` — (CC1) for all pieces and edges;
