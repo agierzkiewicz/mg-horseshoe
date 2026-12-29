@@ -1,7 +1,8 @@
 // shoot_loops.cpp --- two return loops to the box X on the section S* = {3x(0) - x(-1) = 1.8}
 // (rescaled equation, delay 1), Mackey--Glass with n = 9.65. Secant/Newton iteration along the unstable
 // direction ua at the centre xa of X for loops of 7 and 8 steps of P-hat (P-hat = first crossing of S*
-// after 5 delays = P^2). Input: xa.txt, ua.txt (initial guesses from a Python model of the attractor).
+// after 5 delays = P^2). Input: xa.txt, ua.txt (initial guesses from the Python model of the attractor, written by
+// scripts/prep/make_initial_guess.py; t0 below are the offsets of the two loops found in that model, cf. find_loops.py).
 // Output: X_center.txt, X_tangent.txt, chain0_j.txt (loop A, j=0..7), chain1_j.txt (loop B, j=0..8).
 // NON-RIGOROUS preparation step (documentation of how the data in data/boxes.tar.xz were obtained).
 // Not needed to verify the proof: the rigorous programs only use the resulting data files, which

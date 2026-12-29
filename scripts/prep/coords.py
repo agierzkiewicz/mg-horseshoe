@@ -41,7 +41,7 @@ def comp(L):
     for k in range(len(seq)-1):
         src=seq[k]; pt=('chain0_0' if L=='A' else 'chain1_0') if src=='X' else boxes[src][0]; Cm=A_of(pt)@Cm
     return Cm
-CA=comp('A'); l=np.random.rand(M)
+CA=comp("A"); l=np.random.default_rng(0).random(M)   # any start vector: 4 steps of the power method
 for _ in range(4): l=CA.T@l; l/=np.linalg.norm(l)
 lX=l; Lv={'X':lX}
 for L,seq in loops.items():
