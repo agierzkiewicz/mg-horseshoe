@@ -44,7 +44,7 @@ in the (p,n)-representation of the phasespace with $p = 128$, $n = 4$
 | `scripts/check_tails.py` | Checks (CC1) for **all** pieces and edges | **partly**: compares interval bounds from text files which might be off by machine precision |
 | `scripts/run_proof.sh` | the whole proof in one command (AI version) - extracts data needed for computation, generates binary exact representation, then runs `verify_graph` and `check_tails`. Needed for human check. | |
 | `scripts/figures/` | non-rigorous figure of the paper (loops and boxes on the attractor) | no |
-| `src/prep/`, `scripts/prep/` | non-rigorous preparation: shooting for the two loops, monodromies, time-optimal sections, coordinates | no (documentation only) |
+| `src/prep/`, `scripts/prep/`, `data/model.tar.xz.part*` | non-rigorous preparation of the sets: Python model of the attractor and its unstable manifold, shooting for the two loops, monodromies, time-optimal sections, coordinates, sizes; `scripts/prep/run_prep.sh` reproduces `data/` (see [Preparation of the sets](#preparation-of-the-sets-non-rigorous)) | no (documentation only) |
 | `data/boxes.tar.xz.part0`, `part1`, `part2` | the archive `boxes.tar.xz` split into parts of 20 MB (`cat data/boxes.tar.xz.part* > boxes.tar.xz`) with `xbar_B`, `C2_B`, `s_B`, `c_B` for the 14 boxes (centres, coordinates, sections) | define the sets |
 | `data/sizes/` | `w_B` (half-width in the unstable direction), `r_B` (stable radii), `Xi_B` (tail bounds), `state_graph.npz` | define the sets |
 | `data/SHA256SUMS` | checksums of the unpacked data files | |
@@ -186,6 +186,49 @@ cp ../data/sizes/state_graph.npz ../results/disjoint_A1_B1.txt .
 python3 ../scripts/verify_graph.py --check-only     # (CC2), (CC3), tails in the slab, section checks (chk_*), return domains
 python3 ../scripts/check_tails.py                   # (CC1) for all pieces and edges
 ```
+
+## Preparation of the sets (non-rigorous)
+
+The data in `data/boxes.tar.xz.part*` and `data/sizes/` were found by the non-rigorous computations below. They are
+not a part of the proof (the rigorous programs only use the resulting files, which define the sets), but they can be
+reproduced with
+```bash
+scripts/prep/run_prep.sh prep_run 32            # about 15 minutes on 32 threads; --no-sizes: steps 1-5 only (a few minutes)
+scripts/prep/run_prep.sh prep_run 32 --prep-bin DIR   # with the static reference binaries of the preparation programs (see below)
+```
+which also compares the result with the data of the proof. Steps 1–5 reproduce the centres `xbar_B` and the section
+data `s_B`, `c_B` bit-exactly, and the coordinate matrices `C2_B` up to the last bit (relative difference $2\cdot 10^{-16}$).
+
+| step | program | input → output |
+|---|---|---|
+| 1. Python model of the attractor (Heun scheme, $h = 0.005$, segments on $[-\tau,0]$ as 401 samples) on the section $S^* = \{3x(0) - x(-\tau) = 1.8\}$: attractor points, the fixed point $p_*$ of the Poincaré map $P$ (period $\approx 5.2658$, multipliers $-2.04$, $0.024 \pm 0.187i$), its unstable manifold $W^u(p_*)$ with the parameter $\sigma$, $P(W(\sigma)) = W(\lambda\sigma)$, the one-dimensional model $f$ on the arc $\sigma\in[-21.55, 10.55]$ | `scripts/prep/model/model_1_attractor.py` … `model_5_short_orbits.py` | → `att965.npz`, `fix965S.npz`, `wu965.npz`, `map1d.npz` (saved in `data/model.tar.xz.part*`) |
+| 2. initial guesses: the centre of `X` on $W^u(p_*)$ at $\sigma_0 = 0.809$ and the unstable direction $dW/d\sigma$, in the $(p,n)$-representation; the two loops of 7 and 8 steps of $\widehat P$ ($= P^2$) in the model | `scripts/prep/make_initial_guess.py`, `scripts/prep/model/find_loops.py` | `wu965.npz` → `xa.txt`, `ua.txt` (reference copies in `data/prep/`) |
+| 3. Newton (secant) shooting of the two loops in capdDDEs | `src/prep/shoot_loops.cpp` | `xa`, `ua` → `X_center.txt`, `X_tangent.txt`, `chain0_j.txt` ($j = 0..7$), `chain1_j.txt` ($j = 0..8$) |
+| 4. monodromies along the loops; time-optimal sections (left eigenvector of the monodromy of loop A for the eigenvalue closest to 1, transported backwards along both loops) | `src/prep/jacobians.cpp`, `scripts/prep/sections.py` | → `V_*`, `fP_*`, `sopt_B.txt` |
+| 5. derivatives of $\widehat P$ for the optimal sections; coordinate matrices (columns: vector field, unstable vector transported along the loops, projections of the canonical vectors); the data files | `src/prep/jacobians_opt.cpp`, `scripts/prep/coords.py`, `scripts/prep/export_boxes.py` | → `xbar_B`, `C2_B`, `s_B`, `c_B` (= `data/boxes.tar.xz`) |
+| 6. sizes: half-widths `w_B` from the stretching along the loops, stable radii `r_B` and tail bounds `Xi_B` iterated as 1.1 × the hulls of the rigorous enclosures of the images until they are self-consistent (3 iterations), then the verification | `src/prepare_coords.cpp`, `scripts/verify_graph.py` (without `--verify`), `scripts/prep/compare_sizes.py` | → `w_B`, `r_B`, `Xi_B`, `state_graph.npz` (= `data/sizes/`) |
+
+Remarks.
+* The choice $\sigma_0 = 0.809$ of the centre of `X` (on the upper branch of the arc, where both return loops come
+  back close to `X`) was made with a helper script of the original computations that was not kept;
+  `find_loops.py` recomputes the two loops for this $\sigma_0$ in the Python model ($t^* = 2.1\cdot10^{-5}$ and
+  $-2.9\cdot10^{-5}$, stretching $1.2\cdot10^4$ and $5.1\cdot10^4$), close to the initial guesses written in
+  `shoot_loops.cpp` ($1.78\cdot10^{-5}$, $-3.26\cdot10^{-5}$); the Newton shooting converges to the same loops.
+* The Newton shooting of step 3 (`shoot_loops`) is very sensitive to its starting data: after the first
+  recentring the secant iteration passes through other branches of the return map before it settles. The initial
+  guesses `xa`, `ua` come from a least-squares fit of the jets that is ill-conditioned, so other versions of
+  NumPy/LAPACK give differences up to $10^{-7}$ in the high-order coefficients, which is enough to send the shooting
+  to other loops. Therefore `run_prep.sh` uses the reference initial guesses `data/prep/xa.txt`, `data/prep/ua.txt`
+  (computed by `make_initial_guess.py` in the original environment) and prints how far the recomputed ones are;
+  `--regen-guess` uses the recomputed ones. With the reference guesses steps 1–5 reproduce `data/` bit-exactly
+  (tested with g++ 13, capdDDEs `0162b61`, CAPD `93429cd`; `--prep-bin DIR` runs statically linked reference binaries
+  of the three preparation programs instead of building them). The rigorous part of the proof does not depend on this.
+* With `--model` the Python model is recomputed instead of using the saved files; it agrees with them up to about
+  $10^{-8}$ (the parametrisation of $W^u$ depends on the computed multiplier), so the sets then agree with `data/`
+  only approximately.
+* The sizes in step 6 are computed by the current `phat_image`; the original sizes were found with an earlier,
+  slower version of the same computation, so they may differ slightly (`compare_sizes.py` reports the differences).
+  The proof uses exactly the sizes in `data/sizes/`.
 
 ## Results (`results/`)
 
